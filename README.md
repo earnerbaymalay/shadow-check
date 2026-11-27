@@ -10,17 +10,24 @@ It is built for protection details, journalists, activists, and anyone with stal
 concerns. It is a **defensive** tool: it never connects to other devices, never decodes
 traffic, and never tries to identify who owns a device.
 
-```
- Linux laptop / Pi                         Android phone (optional sensor)
- ┌──────────────────────────┐              ┌─────────────────────────┐
- │ BLE scanner  Wi-Fi sniffer│              │ Shadow Check app        │
- │        │          │       │              │ BLE scan (foreground)   │
- │        ▼          ▼       │   HTTP       │   │                     │
- │   fingerprints ◄──────────┼──────────────┼───┘ raw adverts, batched│
- │        │      /api/ingest │  (use VPN)   │ ◄── alert notifications │
- │        ▼                  │              └─────────────────────────┘
- │  SQLite ──► recurrence engine ──► alerts, dashboard, HTML report
- └──────────────────────────┘
+```mermaid
+flowchart TD
+    subgraph Host["Linux laptop / Pi"]
+        BLE["BLE scanner"]
+        WIFI["Wi-Fi sniffer"]
+        FP["fingerprints"]
+        DB["SQLite"]
+        ENG["recurrence engine"]
+        OUT["alerts, dashboard,<br/>HTML report"]
+        BLE --> FP
+        WIFI --> FP
+        FP --> DB --> ENG --> OUT
+    end
+    subgraph Phone["Android phone (optional sensor)"]
+        APP["Shadow Check app<br/>BLE scan (foreground)"]
+    end
+    APP -- "raw adverts, batched<br/>HTTP /api/ingest (use VPN)" --> FP
+    OUT -. "alert notifications" .-> APP
 ```
 
 ## Features
@@ -38,8 +45,10 @@ traffic, and never tries to identify who owns a device.
 
 ## Quick start (Linux)
 ```bash
-git clone https://github.com/earnerbaymalay/shadow-check.git && cd shadow-check
-python3 -m venv .venv && .venv/bin/pip install -e .
+git clone https://github.com/earnerbaymalay/shadow-check.git && \
+  cd shadow-check
+python3 -m venv .venv && \
+  .venv/bin/pip install -e .
 .venv/bin/shadowcheck scan --place Home --notify       # Ctrl-C to stop
 ```
 Needs a Bluetooth adapter and BlueZ. No root required for Bluetooth.
@@ -77,8 +86,11 @@ browser (it auto-refreshes). Change with `--report-file PATH`, disable with `--n
 Needs root and a monitor-mode adapter. Use a **second USB adapter** so your main
 connection is untouched:
 ```bash
-sudo ip link set wlan1 down && sudo iw dev wlan1 set type monitor && sudo ip link set wlan1 up
-sudo .venv/bin/shadowcheck scan --place Home --wifi wlan1
+sudo ip link set wlan1 down && \
+  sudo iw dev wlan1 set type monitor && \
+  sudo ip link set wlan1 up
+sudo .venv/bin/shadowcheck scan --place Home \
+  --wifi wlan1
 ```
 Only 802.11 probe requests are read (transmitter address, signal, SSID, capability layout).
 > Status: the frame parser is unit-tested on hand-built frames; it has **not** yet been
