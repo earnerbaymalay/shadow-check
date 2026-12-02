@@ -147,4 +147,8 @@ Layout: `shadowcheck/` (engine, fingerprinting, collectors, dashboard, ingest, r
 `tests/`, `android/` (Kotlin app), `tools/` (emulator beacon), `docs/`.
 
 ## License
-MIT. See [LICENSE](LICENSE).
+
+Licensed under the [Apache License 2.0](LICENSE). You may use, modify and redistribute this project, including commercially, provided you keep the copyright notice and the [NOTICE](NOTICE) file, credit the original project and author (earnerbaymalay), and state any changes you made. The name "ShadowCheck" and related branding are not licensed for use as the name of a derivative product.
+
+If you build on ShadowCheck, please link to https://github.com/earnerbaymalay/shadow-check in your README or credits screen.
+
