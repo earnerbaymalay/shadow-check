@@ -23,6 +23,15 @@ traffic, and never tries to identify who owns a device.
  └──────────────────────────┘
 ```
 
+## Prerequisites
+
+| Tool | Version | Needed for |
+| --- | --- | --- |
+| Python 3 | 3.10+ | running and installing shadow-check |
+| Git | any | clone / dependencies |
+
+Run `node scripts/prereqs.mjs` for a guided check (needs Node.js 18+): it reports what is missing, shows the exact install command for your OS and asks before running it (`--check` report-only, `--yes` accept all). No sibling repositories or specific folder layout are required.
+
 ## Features
 - **Recurrence engine:** groups sightings into encounters per place; flags devices seen
   at 2+ places/days, weighted by proximity (RSSI) and fingerprint uniqueness.
