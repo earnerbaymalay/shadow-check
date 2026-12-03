@@ -7,7 +7,7 @@ name = "shadowcheck"
 version = "0.1.0"
 description = "Passive counter-surveillance: detects unknown devices and trackers that keep appearing around you."
 readme = "README.md"
-license = { text = "MIT" }
+license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
 dependencies = ["bleak>=0.22"]
 
