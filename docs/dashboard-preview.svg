@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" width="1100" height="680" role="img" aria-label="Shadow Check web dashboard preview">
+  <defs>
+    <style>
+      .bg { fill: #0f1319; }
+      .panel { fill: #171c24; stroke: #27303c; stroke-width: 1; }
+      .line { stroke: #27303c; stroke-width: 1; }
+      .ink { fill: #e8ebf0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .mute { fill: #97a1b2; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .mono { fill: #97a1b2; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; }
+      .mono-ink { fill: #e8ebf0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; }
+      .h1 { font-size: 20px; font-weight: 700; }
+      .h2 { font-size: 11px; font-weight: 600; letter-spacing: 0.9px; fill: #97a1b2; text-transform: uppercase; }
+      .sub { font-size: 13px; }
+      .stat-n { font-size: 22px; font-weight: 700; }
+      .stat-l { font-size: 11.5px; }
+      .btn { fill: #171c24; stroke: #27303c; stroke-width: 1; }
+      .btn-primary { fill: #4f73e8; stroke: #4f73e8; }
+      .btn-txt { fill: #e8ebf0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; font-weight: 500; }
+      .btn-danger { fill: #ff7b7b; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; font-weight: 500; }
+      .badge-high-bg { fill: #3a1c1f; }
+      .badge-high-fg { fill: #ff7b7b; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; }
+      .badge-med-bg { fill: #3a2d17; }
+      .badge-med-fg { fill: #f2b254; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; }
+      .badge-ok-bg { fill: #17301f; }
+      .badge-ok-fg { fill: #5fcf8c; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; }
+      .badge-k-bg { fill: #27303c; }
+      .badge-k-fg { fill: #97a1b2; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 600; }
+      .th { fill: #97a1b2; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 11.5px; font-weight: 600; }
+      .td { fill: #e8ebf0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12.5px; }
+      .td-dim { fill: #8c95a6; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12.5px; }
+      .bar { fill: #7b9bff; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1100" height="680" rx="12" class="bg" />
+
+  <!-- Header -->
+  <text x="28" y="42" class="ink h1">Shadow Check</text>
+  <text x="28" y="61" class="mute sub">Recurring-device and tracker detection</text>
+
+  <!-- Scanner Control Bar -->
+  <rect x="466" y="20" width="606" height="46" rx="10" class="panel" />
+  <circle cx="486" cy="43" r="5" fill="#5fcf8c" />
+  <text x="498" y="47" class="ink" font-size="12.5">Scanner running at “Office”</text>
+  <text x="672" y="47" class="mute" font-size="12">Place</text>
+  <rect x="710" y="29" width="94" height="28" rx="7" class="btn" />
+  <text x="720" y="47" class="ink" font-size="12">Office</text>
+  <rect x="812" y="29" width="90" height="28" rx="7" class="btn-primary" />
+  <text x="824" y="47" class="btn-txt">Restart here</text>
+  <rect x="910" y="29" width="48" height="28" rx="7" class="btn" />
+  <text x="921" y="47" class="btn-danger">Stop</text>
+  <rect x="966" y="29" width="98" height="28" rx="7" class="btn" />
+  <text x="975" y="47" class="btn-txt">Connect phone</text>
+
+  <!-- Stat Tiles -->
+  <g transform="translate(28, 84)">
+    <rect x="0" y="0" width="201" height="64" rx="10" class="panel" />
+    <text x="14" y="31" class="ink stat-n">1,482</text>
+    <text x="14" y="50" class="mute stat-l">Observations</text>
+
+    <rect x="211" y="0" width="201" height="64" rx="10" class="panel" />
+    <text x="225" y="31" class="ink stat-n">47</text>
+    <text x="225" y="50" class="mute stat-l">Devices seen</text>
+
+    <rect x="422" y="0" width="201" height="64" rx="10" class="panel" />
+    <text x="436" y="31" class="ink stat-n">2</text>
+    <text x="436" y="50" class="mute stat-l">Trackers</text>
+
+    <rect x="633" y="0" width="201" height="64" rx="10" class="panel" />
+    <text x="647" y="31" fill="#ff7b7b" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700">2</text>
+    <text x="647" y="50" class="mute stat-l">Flagged</text>
+
+    <rect x="844" y="0" width="200" height="64" rx="10" class="panel" />
+    <text x="858" y="31" class="ink stat-n">9</text>
+    <text x="858" y="50" class="mute stat-l">Allowlisted</text>
+  </g>
+
+  <!-- Range Filter -->
+  <text x="28" y="177" class="mute" font-size="12.5">Range</text>
+  <rect x="74" y="159" width="96" height="26" rx="7" class="btn" />
+  <text x="84" y="176" class="ink" font-size="12">7 days ▾</text>
+
+  <!-- ALERTS -->
+  <text x="28" y="210" class="h2">ALERTS</text>
+
+  <!-- Alert 1: HIGH -->
+  <g transform="translate(28, 220)">
+    <rect x="0" y="0" width="1044" height="86" rx="10" class="panel" />
+    <rect x="0" y="0" width="4" height="86" rx="2" fill="#ff7b7b" />
+    <rect x="16" y="13" width="44" height="18" rx="9" class="badge-high-bg" />
+    <text x="25" y="25.5" class="badge-high-fg">HIGH</text>
+    <text x="68" y="26" class="ink" font-size="13.5" font-weight="700">Find My accessory</text>
+    <rect x="196" y="13" width="54" height="18" rx="9" class="badge-k-bg" />
+    <text x="205" y="25.5" class="badge-k-fg">Tracker</text>
+    <text x="260" y="25.5" class="mono">ble:7f91c2a04b18e3</text>
+    <text x="386" y="25.5" class="mute" font-size="12">score 8.4</text>
+
+    <rect x="820" y="11" width="70" height="24" rx="6" class="btn" />
+    <text x="831" y="27" class="btn-txt">Timeline</text>
+    <rect x="898" y="11" width="132" height="24" rx="6" class="btn" />
+    <text x="909" y="27" class="btn-txt">It's mine / trusted</text>
+
+    <text x="16" y="48" class="mute" font-size="12">Home → Transit → Office · 3 encounters · 48 sightings</text>
+    <text x="28" y="68" class="mute" font-size="12">• Tracker beacon seen across 3 distinct places within 2 hours (avg RSSI -54 dBm)</text>
+  </g>
+
+  <!-- Alert 2: MEDIUM -->
+  <g transform="translate(28, 314)">
+    <rect x="0" y="0" width="1044" height="72" rx="10" class="panel" />
+    <rect x="0" y="0" width="4" height="72" rx="2" fill="#f2b254" />
+    <rect x="16" y="12" width="60" height="18" rx="9" class="badge-med-bg" />
+    <text x="24" y="24.5" class="badge-med-fg">MEDIUM</text>
+    <text x="84" y="25" class="ink" font-size="13.5" font-weight="700">AP: TravelNet-5G</text>
+    <rect x="200" y="12" width="60" height="18" rx="9" class="badge-k-bg" />
+    <text x="208" y="24.5" class="badge-k-fg">Wi-Fi AP</text>
+    <text x="270" y="24.5" class="mono">ap:c4a809e12b7701</text>
+    <text x="396" y="24.5" class="mute" font-size="12">score 4.1</text>
+
+    <rect x="820" y="10" width="70" height="24" rx="6" class="btn" />
+    <text x="831" y="26" class="btn-txt">Timeline</text>
+    <rect x="898" y="10" width="132" height="24" rx="6" class="btn" />
+    <text x="909" y="26" class="btn-txt">It's mine / trusted</text>
+
+    <text x="16" y="49" class="mute" font-size="12">Home → Office · 2 encounters · Mobile access point moves with you across places</text>
+  </g>
+
+  <!-- ALL DEVICES -->
+  <text x="28" y="410" class="h2">ALL DEVICES</text>
+  <rect x="28" y="420" width="1044" height="132" rx="10" class="panel" />
+
+  <!-- Table Header -->
+  <text x="42" y="442" class="th">Status</text>
+  <text x="122" y="442" class="th">Type</text>
+  <text x="212" y="442" class="th">Fingerprint</text>
+  <text x="352" y="442" class="th">Name / label</text>
+  <text x="530" y="442" class="th">Places</text>
+  <text x="708" y="442" class="th">Sightings</text>
+  <text x="790" y="442" class="th">Last seen</text>
+  <text x="886" y="442" class="th">Avg RSSI</text>
+  <line x1="28" y1="452" x2="1072" y2="452" class="line" />
+
+  <!-- Row 1 -->
+  <rect x="42" y="460" width="44" height="18" rx="9" class="badge-high-bg" />
+  <text x="51" y="472.5" class="badge-high-fg">HIGH</text>
+  <text x="122" y="473" class="td">Tracker</text>
+  <text x="212" y="473" class="mono-ink">ble:7f91c2a04b…</text>
+  <text x="352" y="473" class="td">Find My accessory</text>
+  <text x="530" y="473" class="td">Home, Transit, Office</text>
+  <text x="708" y="473" class="td">48</text>
+  <text x="790" y="473" class="td">12s ago</text>
+  <text x="886" y="473" class="td">-54 dBm</text>
+  <rect x="984" y="458" width="58" height="22" rx="6" class="btn" />
+  <text x="999" y="473" class="btn-txt">Trust</text>
+  <line x1="28" y1="485" x2="1072" y2="485" class="line" />
+
+  <!-- Row 2 -->
+  <rect x="42" y="493" width="60" height="18" rx="9" class="badge-med-bg" />
+  <text x="50" y="505.5" class="badge-med-fg">MEDIUM</text>
+  <text x="122" y="506" class="td">Wi-Fi AP</text>
+  <text x="212" y="506" class="mono-ink">ap:c4a809e12b…</text>
+  <text x="352" y="506" class="td">AP: TravelNet-5G</text>
+  <text x="530" y="506" class="td">Home, Office</text>
+  <text x="708" y="506" class="td">19</text>
+  <text x="790" y="506" class="td">4m ago</text>
+  <text x="886" y="506" class="td">-63 dBm</text>
+  <rect x="984" y="491" width="58" height="22" rx="6" class="btn" />
+  <text x="999" y="506" class="btn-txt">Trust</text>
+  <line x1="28" y1="518" x2="1072" y2="518" class="line" />
+
+  <!-- Row 3 -->
+  <rect x="42" y="526" width="54" height="18" rx="9" class="badge-ok-bg" />
+  <text x="50" y="538.5" class="badge-ok-fg">trusted</text>
+  <text x="122" y="539" class="td-dim">Bluetooth</text>
+  <text x="212" y="539" class="mono">ble:a0510bafb8…</text>
+  <text x="352" y="539" class="td-dim">Pixel 8 (Household)</text>
+  <text x="530" y="539" class="td-dim">Home, Office</text>
+  <text x="708" y="539" class="td-dim">124</text>
+  <text x="790" y="539" class="td-dim">18s ago</text>
+  <text x="886" y="539" class="td-dim">-46 dBm</text>
+  <rect x="984" y="524" width="58" height="22" rx="6" class="btn" />
+  <text x="993" y="539" class="mute" font-size="12">Untrust</text>
+
+  <!-- TIMELINE -->
+  <text x="28" y="574" class="h2">TIMELINE</text>
+  <rect x="28" y="582" width="1044" height="82" rx="10" class="panel" />
+  <text x="42" y="601" class="mono">ble:7f91c2a04b18e3 · 3 encounters</text>
+
+  <text x="42" y="622" class="ink" font-size="11.5">Home</text>
+  <line x1="120" y1="620" x2="1052" y2="620" class="line" />
+  <rect x="148" y="610" width="160" height="14" rx="3" class="bar" />
+
+  <text x="42" y="641" class="ink" font-size="11.5">Transit</text>
+  <line x1="120" y1="639" x2="1052" y2="639" class="line" />
+  <rect x="440" y="629" width="110" height="14" rx="3" class="bar" />
+
+  <text x="42" y="660" class="ink" font-size="11.5">Office</text>
+  <line x1="120" y1="658" x2="1052" y2="658" class="line" />
+  <rect x="740" y="648" width="265" height="14" rx="3" class="bar" />
+</svg>

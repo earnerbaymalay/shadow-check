@@ -1,0 +1,16 @@
+name: CI & Security Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    uses: earnerbaymalay/standards/.github/workflows/reusable-gates.yml@master
+    with:
+      python_version: "3.12"
+    secrets: inherit

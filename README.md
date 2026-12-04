@@ -10,6 +10,8 @@ It is built for protection details, journalists, activists, and anyone with stal
 concerns. It is a **defensive** tool: it never connects to other devices, never decodes
 traffic, and never tries to identify who owns a device.
 
+![Shadow Check Dashboard Preview](docs/dashboard-preview.svg)
+
 ```
  Linux laptop / Pi                         Android phone (optional sensor)
  ┌──────────────────────────┐              ┌─────────────────────────┐

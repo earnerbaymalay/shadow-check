@@ -74,7 +74,7 @@ def ingest(store, payload, now=None):
     wifi = payload.get("wifi", [])
     if (not place or not isinstance(obs, list) or not isinstance(wifi, list)
             or len(obs) + len(wifi) > MAX_BATCH):
-        raise ValueError("place and observations/wifi lists (<=%d total) required" % MAX_BATCH)
+        raise ValueError(f"place and observations/wifi lists (<={MAX_BATCH} total) required")
     ok = bad = 0
     for items, parse in ((obs, _one), (wifi, _ap)):
         for o in items:

@@ -20,7 +20,11 @@ class Locator:
     def __init__(self, manual=None, use_gpsd=False, places_file=None):
         self.manual = manual
         self.fix = None  # (lat, lon)
-        self.places = json.load(open(places_file)) if places_file else []
+        if places_file:
+            with open(places_file) as f:
+                self.places = json.load(f)
+        else:
+            self.places = []
         if use_gpsd:
             threading.Thread(target=self._gpsd, daemon=True).start()
 

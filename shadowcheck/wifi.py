@@ -96,7 +96,7 @@ class WifiSniffer(threading.Thread):
         while not self._halt.is_set():
             ch = self.channels[i % len(self.channels)]
             subprocess.run(["iw", "dev", self.iface, "set", "channel", str(ch)],
-                           capture_output=True)
+                           check=False, capture_output=True)
             i += 1
             time.sleep(self.hop_interval)
 
@@ -108,7 +108,7 @@ class WifiSniffer(threading.Thread):
         while not self._halt.is_set():
             try:
                 buf = s.recv(4096)
-            except socket.timeout:
+            except TimeoutError:
                 continue
             r = parse_probe_request(buf)
             if r:

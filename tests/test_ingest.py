@@ -1,4 +1,5 @@
 import json
+import os
 import threading
 import urllib.error
 import urllib.request
@@ -59,7 +60,8 @@ def test_same_device_same_fingerprint_as_laptop(store):
 def test_ingest_over_http_requires_key(store, tmp_path, monkeypatch):
     monkeypatch.setattr(dashboard, "KEY_FILE", tmp_path / "key")
     key = dashboard.api_key()
-    assert oct((tmp_path / "key").stat().st_mode & 0o777) == "0o600"
+    if os.name == "posix":
+        assert oct((tmp_path / "key").stat().st_mode & 0o777) == "0o600"
     srv = ThreadingHTTPServer(("127.0.0.1", 0), dashboard.make_handler(store, "x", 0, "tok", key, False))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{srv.server_address[1]}/api/ingest"
