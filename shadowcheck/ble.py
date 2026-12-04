@@ -9,7 +9,7 @@ from .fingerprint import ble_fingerprint
 def _addr_type(device):
     try:
         return device.details["props"].get("AddressType")
-    except Exception:
+    except (AttributeError, KeyError, TypeError):
         return None
 
 

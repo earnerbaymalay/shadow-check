@@ -39,8 +39,8 @@ def local_urls(port):
     """Addresses this machine is reachable on (LAN / Tailscale), best effort."""
     urls = []
     try:
-        out = subprocess.run(["ip", "-4", "-o", "addr", "show"], capture_output=True,
-                             text=True, timeout=3).stdout
+        out = subprocess.run(["ip", "-4", "-o", "addr", "show"], check=False,
+                             capture_output=True, text=True, timeout=3).stdout
         for line in out.splitlines():
             parts = line.split()
             ip = parts[3].split("/")[0]
@@ -55,6 +55,8 @@ def local_urls(port):
 
 def find_scanners():
     """Running `shadowcheck scan` processes (ours or started from a shell)."""
+    if not os.path.isdir("/proc"):
+        return []
     found = []
     for pid in os.listdir("/proc"):
         if not pid.isdigit() or int(pid) == os.getpid():
@@ -89,12 +91,12 @@ def stop_scanners():
 
 def start_scanner(db, place):
     LOG.parent.mkdir(exist_ok=True)
-    log = open(LOG, "ab")
-    subprocess.Popen(
-        [sys.executable, "-u", "-m", "shadowcheck", "--db", db, "scan",
-         "--place", place, "--notify"],
-        cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
-    )
+    with open(LOG, "ab") as log:
+        subprocess.Popen(
+            [sys.executable, "-u", "-m", "shadowcheck", "--db", db, "scan",
+             "--place", place, "--notify"],
+            cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
+        )
 
 
 def clean_place(s):

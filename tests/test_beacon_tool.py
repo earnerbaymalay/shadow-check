@@ -18,7 +18,7 @@ def parse_ad(data):
         if typ == 0xFF:
             mfr[int.from_bytes(body[:2], "little")] = bytes(body[2:])
         elif typ == 0x16:
-            svc["0000%02x%02x-0000-1000-8000-00805f9b34fb" % (body[1], body[0])] = bytes(body[2:])
+            svc[f"0000{body[1]:02x}{body[0]:02x}-0000-1000-8000-00805f9b34fb"] = bytes(body[2:])
         elif typ == 0x09:
             name = body.decode()
         i += ln + 1

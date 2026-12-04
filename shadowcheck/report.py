@@ -65,13 +65,13 @@ def build_html(store, window_s, active=None):
             f"({dur(now - active['start'])}, {active['obs']} observations this scan)"
             if active else "No scan currently running")
 
-    o = [f"<!doctype html><html lang=en><head><meta charset=utf-8>"
-         f"<meta name=viewport content='width=device-width,initial-scale=1'>"
-         f"<meta http-equiv=refresh content=60><title>Shadow Check Report</title>"
-         f"<style>{CSS}</style></head><body><div class=wrap>"
-         f"<h1>Shadow Check report</h1>"
-         f"<div class=muted>Updated {ts(now)} · window: last {window_s // 86400} day(s) · {scan}</div>"
-         f"<div class='verdict {vcls}' style='margin-top:12px'>{esc(verdict)}</div>"]
+    o = [(f"<!doctype html><html lang=en><head><meta charset=utf-8>"
+          f"<meta name=viewport content='width=device-width,initial-scale=1'>"
+          f"<meta http-equiv=refresh content=60><title>Shadow Check Report</title>"
+          f"<style>{CSS}</style></head><body><div class=wrap>"
+          f"<h1>Shadow Check report</h1>"
+          f"<div class=muted>Updated {ts(now)} · window: last {window_s // 86400} day(s) · {scan}</div>"
+          f"<div class='verdict {vcls}' style='margin-top:12px'>{esc(verdict)}</div>")]
     tiles = [("Observations", len(rows)), ("Devices", len(devices)),
              ("Trackers", sum(d[1] == "tracker" for d in devices)),
              ("Flagged", len(findings)), ("Trusted", len(allowed))]
